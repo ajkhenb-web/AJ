@@ -7,11 +7,10 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
-  updateProfile,
-  onAuthStateChanged
+  updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-// FIREBASE CONFIGURATION
+// FIREBASE CONFIG
 const firebaseConfig = {
   apiKey: "AIzaSyDs3iwG4DHBRWz8oe23zjXpmu9h0xmmstk",
   authDomain: "ajkhen.firebaseapp.com",
@@ -25,17 +24,17 @@ const firebaseConfig = {
 // INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
+const googleProvider = new GoogleAuthProvider();
 
-provider.setCustomParameters({
+googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-// REDIRECT DESTINATION
+// HOME PAGE REDIRECT
 const HOME_URL =
   "https://sites.google.com/view/ajkhendballares/home";
 
-// HTML ELEMENTS
+// ELEMENTS
 const authForm = document.getElementById("authForm");
 const signupTab = document.getElementById("signupTab");
 const loginTab = document.getElementById("loginTab");
@@ -49,43 +48,36 @@ const message = document.getElementById("message");
 const subtitle = document.getElementById("subtitle");
 
 let isSignup = true;
-let isSubmitting = false;
+let isLoading = false;
 
-// DISPLAY MESSAGE
+// REDIRECT AFTER SUCCESS
+function goToHome() {
+  window.location.assign(HOME_URL);
+}
+
+// MESSAGE
 function showMessage(text, type = "error") {
   message.textContent = text;
   message.className = `message ${type}`;
 }
 
-// CLEAR MESSAGE
-function clearMessage() {
-  message.textContent = "";
-  message.className = "message";
+// LOADING
+function setLoading(state, text = "") {
+  isLoading = state;
+
+  submitBtn.disabled = state;
+  googleBtn.disabled = state;
+
+  submitBtn.textContent = state
+    ? text
+    : isSignup
+      ? "CREATE ACCOUNT ↗"
+      : "LOG IN ↗";
 }
 
-// LOADING STATE
-function setLoading(loading, text = "PLEASE WAIT...") {
-  isSubmitting = loading;
-  submitBtn.disabled = loading;
-  googleBtn.disabled = loading;
-
-  if (loading) {
-    submitBtn.textContent = text;
-  } else {
-    updateButtonText();
-  }
-}
-
-// UPDATE BUTTON TEXT
-function updateButtonText() {
-  submitBtn.textContent = isSignup
-    ? "CREATE ACCOUNT ↗"
-    : "LOG IN ↗";
-}
-
-// SWITCH TO SIGN UP
+// SIGN UP TAB
 signupTab.addEventListener("click", () => {
-  if (isSubmitting) return;
+  if (isLoading) return;
 
   isSignup = true;
 
@@ -100,13 +92,13 @@ signupTab.addEventListener("click", () => {
 
   password.autocomplete = "new-password";
 
-  updateButtonText();
-  clearMessage();
+  message.textContent = "";
+  setLoading(false);
 });
 
-// SWITCH TO LOGIN
+// LOGIN TAB
 loginTab.addEventListener("click", () => {
-  if (isSubmitting) return;
+  if (isLoading) return;
 
   isSignup = false;
 
@@ -121,15 +113,15 @@ loginTab.addEventListener("click", () => {
 
   password.autocomplete = "current-password";
 
-  updateButtonText();
-  clearMessage();
+  message.textContent = "";
+  setLoading(false);
 });
 
-// EMAIL SIGN UP AND LOGIN
+// EMAIL SIGN UP / LOGIN
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (isSubmitting) return;
+  if (isLoading) return;
 
   const userEmail = email.value.trim();
   const userPassword = password.value;
@@ -145,27 +137,28 @@ authForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  setLoading(true, isSignup ? "CREATING ACCOUNT..." : "LOGGING IN...");
-  clearMessage();
+  setLoading(
+    true,
+    isSignup ? "CREATING ACCOUNT..." : "LOGGING IN..."
+  );
+
+  message.textContent = "";
 
   try {
     if (isSignup) {
-      const userCredential =
-        await createUserWithEmailAndPassword(
-          auth,
-          userEmail,
-          userPassword
-        );
+      const credential = await createUserWithEmailAndPassword(
+        auth,
+        userEmail,
+        userPassword
+      );
 
       try {
-        await updateProfile(userCredential.user, {
+        await updateProfile(credential.user, {
           displayName: userName
         });
       } catch (profileError) {
-        console.error("Profile update error:", profileError);
+        console.error("Profile update failed:", profileError);
       }
-
-      showMessage("Account created successfully!", "success");
 
     } else {
       await signInWithEmailAndPassword(
@@ -173,14 +166,15 @@ authForm.addEventListener("submit", async (event) => {
         userEmail,
         userPassword
       );
-
-      showMessage("Login successful!", "success");
     }
 
-    window.location.replace(HOME_URL);
+    showMessage("SUCCESS! REDIRECTING HOME...", "success");
+
+    // AUTOMATIC REDIRECT
+    goToHome();
 
   } catch (error) {
-    console.error("Authentication error:", error);
+    console.error(error);
 
     const errors = {
       "auth/email-already-in-use":
@@ -188,21 +182,21 @@ authForm.addEventListener("submit", async (event) => {
       "auth/invalid-email":
         "Please enter a valid email address.",
       "auth/weak-password":
-        "Please choose a stronger password.",
+        "Password must be at least 6 characters.",
       "auth/user-not-found":
-        "No account found with this email.",
+        "Account not found.",
       "auth/wrong-password":
-        "Incorrect password. Please try again.",
+        "Incorrect password.",
       "auth/invalid-credential":
         "Invalid email or password.",
       "auth/too-many-requests":
-        "Too many attempts. Please try again later.",
+        "Too many attempts. Try again later.",
       "auth/network-request-failed":
-        "Network error. Check your internet connection."
+        "Check your internet connection."
     };
 
     showMessage(
-      errors[error.code] || "Something went wrong. Please try again."
+      errors[error.code] || "Authentication failed. Please try again."
     );
 
     setLoading(false);
@@ -211,30 +205,31 @@ authForm.addEventListener("submit", async (event) => {
 
 // GOOGLE SIGN IN
 googleBtn.addEventListener("click", async () => {
-  if (isSubmitting) return;
+  if (isLoading) return;
 
   setLoading(true, "CONNECTING TO GOOGLE...");
-  clearMessage();
+  message.textContent = "";
 
   try {
-    await signInWithPopup(auth, provider);
+    await signInWithPopup(auth, googleProvider);
 
-    showMessage("Google sign-in successful!", "success");
+    showMessage("GOOGLE SIGN-IN SUCCESSFUL!", "success");
 
-    window.location.replace(HOME_URL);
+    // AUTOMATIC REDIRECT
+    goToHome();
 
   } catch (error) {
-    console.error("Google sign-in error:", error);
+    console.error(error);
 
     const errors = {
       "auth/popup-closed-by-user":
         "Google sign-in was cancelled.",
       "auth/popup-blocked":
-        "Your browser blocked the Google sign-in window.",
-      "auth/account-exists-with-different-credential":
-        "An account already exists with another sign-in method.",
+        "Allow pop-ups and try again.",
       "auth/unauthorized-domain":
-        "This domain is not authorized in Firebase."
+        "This domain is not authorized in Firebase.",
+      "auth/network-request-failed":
+        "Check your internet connection."
     };
 
     showMessage(
@@ -244,13 +239,3 @@ googleBtn.addEventListener("click", async () => {
     setLoading(false);
   }
 });
-
-// AUTOMATIC REDIRECT FOR EXISTING LOGGED-IN USERS
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    window.location.replace(HOME_URL);
-  }
-});
-
-// INITIAL BUTTON STATE
-updateButtonText();
