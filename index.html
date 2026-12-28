@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f1e9">
+<title>AJKHEN | Join the Culture</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f5f1e9;
+  --ink:#171714;
+  --pink:#f0a5ba;
+  --muted:#858078;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+a {text-decoration:none;color:inherit}
+
+/* INTRO */
+
+.intro {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:var(--ink);
+  color:white;
+  display:grid;
+  place-items:center;
+  animation:introExit .8s ease 1.5s forwards;
+}
+
+.intro h1 {
+  font:clamp(65px,14vw,150px) Anton;
+  letter-spacing:5px;
+  animation:introText 1s ease;
+}
+
+.intro span {color:var(--pink)}
+
+@keyframes introText {
+  from {opacity:0;transform:translateY(35px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes introExit {
+  to {opacity:0;visibility:hidden;pointer-events:none}
+}
+
+/* NAV */
+
+header {
+  height:75px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ddd7ce;
+}
+
+.logo {
+  font:34px Anton;
+  letter-spacing:2px;
+}
+
+.logo span {color:var(--pink)}
+
+.nav-label {
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+/* MAIN */
+
+main {
+  min-height:calc(100vh - 75px);
+  padding:45px 7%;
+  display:grid;
+  grid-template-columns:1fr .85fr;
+  gap:55px;
+  align-items:center;
+}
+
+/* LEFT SIDE */
+
+.visual {
+  position:relative;
+  animation:slideLeft 1s ease both;
+}
+
+.eyebrow {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:4px;
+  margin-bottom:25px;
+}
+
+.visual h1 {
+  font:clamp(75px,11vw,145px)/.83 Anton;
+  letter-spacing:-3px;
+}
+
+.visual h1 span {color:#e995af}
+
+.visual p {
+  max-width:360px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+  margin:25px 0;
+}
+
+.cap-stage {
+  margin-top:30px;
+  height:230px;
+  max-width:470px;
+  background:#e9e3d9;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.cap-stage::before {
+  content:"AJK";
+  position:absolute;
+  font:150px Anton;
+  color:rgba(255,255,255,.4);
+}
+
+.cap-stage img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:10px;
+  position:relative;
+  z-index:1;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 15px 15px #0002);
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0) rotate(-3deg)}
+  50% {transform:translateY(-12px) rotate(3deg)}
+}
+
+@keyframes slideLeft {
+  from {opacity:0;transform:translateX(-35px)}
+  to {opacity:1;transform:translateX(0)}
+}
+
+/* ACCOUNT CARD */
+
+.account {
+  background:#fffaf3;
+  border:1px solid #ded6ca;
+  padding:38px;
+  box-shadow:15px 15px 0 rgba(23,23,20,.06);
+  animation:slideRight .9s ease both;
+}
+
+@keyframes slideRight {
+  from {opacity:0;transform:translateX(35px)}
+  to {opacity:1;transform:translateX(0)}
+}
+
+.account-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.account-top span {
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.account-top b {
+  color:#e995af;
+  font:25px Anton;
+}
+
+.account h2 {
+  font:clamp(45px,6vw,65px)/.9 Anton;
+  margin-bottom:12px;
+}
+
+.account h2 span {color:#e995af}
+
+.subtitle {
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:28px;
+  line-height:1.8;
+}
+
+.tabs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-bottom:1px solid #ded6ca;
+  margin-bottom:25px;
+}
+
+.tab {
+  border:0;
+  background:none;
+  padding:13px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#999;
+  border-bottom:3px solid transparent;
+}
+
+.tab.active {
+  color:var(--ink);
+  border-color:var(--pink);
+}
+
+.field {margin-bottom:17px}
+
+.field label {
+  display:block;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:9px;
+}
+
+.field input {
+  width:100%;
+  padding:15px;
+  border:1px solid #ded6ca;
+  background:#f8f5ef;
+  outline:none;
+  font-size:12px;
+  transition:.3s;
+}
+
+.field input:focus {
+  border-color:#e995af;
+  box-shadow:0 0 0 3px #f0a5ba22;
+}
+
+.primary-btn {
+  width:100%;
+  border:0;
+  background:var(--ink);
+  color:white;
+  padding:17px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3px;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  background:var(--pink);
+  color:var(--ink);
+  transform:translateY(-2px);
+}
+
+.primary-btn:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.divider {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#aaa;
+  font-size:9px;
+  margin:23px 0;
+}
+
+.divider::before,.divider::after {
+  content:"";
+  height:1px;
+  background:#ded6ca;
+  flex:1;
+}
+
+.google-btn {
+  width:100%;
+  background:white;
+  border:1px solid #ded6ca;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  font-size:11px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.google-btn:hover {
+  border-color:var(--pink);
+  transform:translateY(-2px);
+}
+
+.google-btn img {width:18px;height:18px}
+
+.message {
+  display:none;
+  padding:12px;
+  margin-top:15px;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.message.show {display:block}
+.message.error {background:#fbe5e5;color:#a22}
+.message.success {background:#e5f4e9;color:#25653a}
+
+.terms {
+  text-align:center;
+  font-size:9px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-top:22px;
+}
+
+/* FOOTER */
+
+footer {
+  padding:20px 7%;
+  background:var(--ink);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  main {
+    grid-template-columns:1fr;
+    max-width:600px;
+    margin:auto;
+  }
+
+  .visual h1 {font-size:100px}
+}
+
+@media(max-width:500px) {
+  header {height:65px}
+  main {padding:35px 5%;gap:35px}
+  .visual h1 {font-size:23vw}
+  .cap-stage {height:190px}
+  .account {padding:25px 20px}
+  footer {gap:10px;flex-direction:column}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+  <h1>AJKHEN<span>.</span></h1>
+</div>
+
+<header>
+  <a href="#" class="logo">AJKHEN<span>.</span></a>
+  <span class="nav-label">HEADWEAR CULTURE / 2026</span>
+</header>
+
+<main>
+
+  <section class="visual">
+    <div class="eyebrow">WELCOME TO AJKHEN</div>
+
+    <h1>
+      WEAR<br>
+      YOUR<br>
+      <span>IDENTITY.</span>
+    </h1>
+
+    <p>
+      More than just a cap. A statement of individuality.
+      Join the AJKHEN community and discover your style.
+    </p>
+
+    <div class="cap-stage">
+      <img
+        src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=1000&q=85"
+        alt="Baseball cap">
+    </div>
+  </section>
+
+  <section class="account">
+
+    <div class="account-top">
+      <span>MEMBER ACCESS</span>
+      <b>AJK.</b>
+    </div>
+
+    <h2>JOIN THE<br><span>CULTURE.</span></h2>
+
+    <p class="subtitle" id="subtitle">
+      Create your account and become part of AJKHEN.
+    </p>
+
+    <div class="tabs">
+      <button class="tab active" id="signupTab">SIGN UP</button>
+      <button class="tab" id="loginTab">LOG IN</button>
+    </div>
+
+    <form id="authForm">
+
+      <div class="field" id="nameField">
+        <label>FULL NAME</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Enter your name"
+          autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label>EMAIL ADDRESS</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required>
+      </div>
+
+      <div class="field">
+        <label>PASSWORD</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="At least 6 characters"
+          minlength="6"
+          autocomplete="new-password"
+          required>
+      </div>
+
+      <button type="submit" class="primary-btn" id="submitBtn">
+        CREATE ACCOUNT ↗
+      </button>
+
+    </form>
+
+    <div class="divider">OR CONTINUE WITH</div>
+
+    <button class="google-btn" id="googleBtn" type="button">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
+      CONTINUE WITH GOOGLE
+    </button>
+
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+
+    <p class="terms">
+      BY CONTINUING, YOU AGREE TO AJKHEN'S<br>
+      TERMS OF SERVICE AND PRIVACY POLICY.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 AJKHEN</span>
+  <span>HEADWEAR CULTURE.</span>
+</footer>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
