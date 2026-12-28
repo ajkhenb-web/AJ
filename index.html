@@ -3,108 +3,198 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5f1e9">
-<title>AJKHEN | Join the Culture</title>
 
+<title>AJKHEN | Wear Your Identity</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#f5f1e9;
-  --ink:#171714;
-  --pink:#f0a5ba;
-  --muted:#858078;
+  --cream:#f5f1e9;
+  --black:#171714;
+  --pink:#efa7bb;
+  --muted:#89847c;
+  --line:#ddd7ce;
 }
 
 * {
-  box-sizing:border-box;
   margin:0;
   padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
 }
 
 body {
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--ink);
+  background:var(--cream);
+  color:var(--black);
   font-family:'DM Sans',sans-serif;
   overflow-x:hidden;
 }
 
-button,input {font:inherit}
-button {cursor:pointer}
-a {text-decoration:none;color:inherit}
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
 
 /* INTRO */
 
 .intro {
   position:fixed;
   inset:0;
-  z-index:100;
-  background:var(--ink);
+  z-index:999;
+  background:var(--black);
   color:white;
-  display:grid;
-  place-items:center;
-  animation:introExit .8s ease 1.5s forwards;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  animation:introOut 1s cubic-bezier(.76,0,.24,1) 1.6s forwards;
 }
 
 .intro h1 {
-  font:clamp(65px,14vw,150px) Anton;
+  font:clamp(75px,16vw,190px) Anton;
   letter-spacing:5px;
-  animation:introText 1s ease;
+  animation:introIn 1s ease;
 }
 
-.intro span {color:var(--pink)}
-
-@keyframes introText {
-  from {opacity:0;transform:translateY(35px)}
-  to {opacity:1;transform:translateY(0)}
+.intro span {
+  color:var(--pink);
 }
 
-@keyframes introExit {
-  to {opacity:0;visibility:hidden;pointer-events:none}
+.intro-line {
+  position:absolute;
+  width:0;
+  height:2px;
+  background:var(--pink);
+  animation:lineGrow 1s ease .3s forwards;
 }
 
-/* NAV */
+@keyframes introIn {
+  from {
+    opacity:0;
+    transform:translateY(60px);
+    letter-spacing:20px;
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+    letter-spacing:5px;
+  }
+}
+
+@keyframes lineGrow {
+  to {width:100%}
+}
+
+@keyframes introOut {
+  to {
+    transform:translateY(-100%);
+    visibility:hidden;
+  }
+}
+
+/* NAVIGATION */
 
 header {
-  height:75px;
+  height:82px;
   padding:0 7%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #ddd7ce;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(245,241,233,.94);
+  backdrop-filter:blur(15px);
 }
 
 .logo {
-  font:34px Anton;
+  font:38px Anton;
   letter-spacing:2px;
 }
 
-.logo span {color:var(--pink)}
+.logo span {
+  color:var(--pink);
+}
 
-.nav-label {
+nav {
+  display:flex;
+  align-items:center;
+  gap:35px;
+}
+
+nav a {
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+nav a:hover {
+  color:#d77e9b;
+}
+
+.nav-cta {
+  padding:15px 23px;
+  background:var(--black);
+  color:white;
+}
+
+.nav-cta:hover {
+  background:var(--pink);
+  color:var(--black);
+}
+
+.menu {
+  display:none;
+  border:0;
+  background:none;
+  font-size:25px;
+}
+
+/* HERO */
+
+.hero {
+  padding:35px 7% 75px;
+}
+
+.hero-meta {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
   font-size:9px;
   font-weight:800;
   letter-spacing:3px;
 }
 
-/* MAIN */
-
-main {
-  min-height:calc(100vh - 75px);
-  padding:45px 7%;
+.hero-content {
   display:grid;
-  grid-template-columns:1fr .85fr;
-  gap:55px;
+  grid-template-columns:.85fr 1.15fr;
   align-items:center;
+  gap:45px;
+  min-height:640px;
 }
 
-/* LEFT SIDE */
-
-.visual {
+.hero-text {
   position:relative;
-  animation:slideLeft 1s ease both;
+  z-index:2;
+  animation:slideUp 1s .3s both;
 }
 
 .eyebrow {
@@ -114,273 +204,532 @@ main {
   margin-bottom:25px;
 }
 
-.visual h1 {
-  font:clamp(75px,11vw,145px)/.83 Anton;
+.hero-text h1 {
+  font:clamp(90px,12vw,170px)/.78 Anton;
   letter-spacing:-3px;
 }
 
-.visual h1 span {color:#e995af}
+.hero-text h1 span {
+  color:var(--pink);
+}
 
-.visual p {
-  max-width:360px;
+.hero-text p {
+  max-width:350px;
+  font-size:12px;
   color:var(--muted);
+  line-height:2;
+  margin:30px 0;
+}
+
+.action {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  background:var(--black);
+  color:white;
+  padding:19px 27px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  transition:.35s;
+}
+
+.action:hover {
+  background:var(--pink);
+  color:var(--black);
+  transform:translateY(-5px);
+}
+
+@keyframes slideUp {
+  from {
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* PRODUCT */
+
+.product-wrap {
+  position:relative;
+  animation:productIn 1.2s .2s both;
+}
+
+@keyframes productIn {
+  from {
+    opacity:0;
+    transform:translateX(50px) scale(.94);
+  }
+  to {
+    opacity:1;
+    transform:translateX(0) scale(1);
+  }
+}
+
+.product {
+  height:560px;
+  position:relative;
+  background:#e9e3d9;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.product::before {
+  content:"AJK";
+  position:absolute;
+  font:clamp(180px,27vw,350px) Anton;
+  color:rgba(255,255,255,.38);
+  letter-spacing:-12px;
+}
+
+.product::after {
+  content:"";
+  position:absolute;
+  width:75%;
+  height:75%;
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:50%;
+}
+
+.product img {
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:25px;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 25px 20px #0002);
+  animation:capFloat 5s ease-in-out infinite;
+  transition:.6s;
+}
+
+.product:hover img {
+  transform:scale(1.09) rotate(-5deg);
+}
+
+@keyframes capFloat {
+  0%,100% {translate:0 0}
+  50% {translate:0 -15px}
+}
+
+.product-index {
+  position:absolute;
+  top:22px;
+  left:22px;
+  z-index:3;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.product-side {
+  position:absolute;
+  right:20px;
+  top:50%;
+  z-index:3;
+  writing-mode:vertical-rl;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.product-bottom {
+  position:absolute;
+  bottom:22px;
+  left:22px;
+  right:22px;
+  z-index:3;
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+/* COLOR */
+
+.color-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.color-label {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.color-label span {
+  display:block;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.swatches {
+  display:flex;
+  gap:13px;
+}
+
+.swatch {
+  width:27px;
+  height:27px;
+  border:2px solid transparent;
+  outline:1px solid transparent;
+  outline-offset:3px;
+  border-radius:50%;
+  transition:.3s;
+}
+
+.swatch.active {
+  outline-color:var(--black);
+  transform:scale(1.12);
+}
+
+/* MARQUEE */
+
+.marquee {
+  overflow:hidden;
+  background:var(--black);
+  color:white;
+  padding:20px 0;
+  white-space:nowrap;
+}
+
+.marquee-track {
+  display:flex;
+  width:max-content;
+  animation:marquee 25s linear infinite;
+}
+
+.marquee span {
+  font:27px Anton;
+  letter-spacing:4px;
+  margin-right:45px;
+}
+
+.marquee b {
+  color:var(--pink);
+}
+
+@keyframes marquee {
+  to {transform:translateX(-50%)}
+}
+
+/* COLLECTION */
+
+.collection {
+  padding:115px 7%;
+}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:45px;
+}
+
+.section-head h2 {
+  font:clamp(60px,9vw,115px)/.83 Anton;
+}
+
+.section-head p {
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:3px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+
+.card {
+  min-width:0;
+}
+
+.card-photo {
+  height:340px;
+  position:relative;
+  background:#e8e2d8;
+  overflow:hidden;
+}
+
+.card:nth-child(2) .card-photo {background:#edc4ce}
+.card:nth-child(3) .card-photo {background:#ded9cd}
+.card:nth-child(4) .card-photo {background:#cdbca9}
+
+.card-photo img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:15px;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 15px 12px #0002);
+  transition:.7s;
+}
+
+.card:hover img {
+  transform:scale(1.12) rotate(-5deg);
+}
+
+.card-tag {
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:white;
+  padding:9px 12px;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.card-info {
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.card-info h3 {
+  font:23px Anton;
+  letter-spacing:1px;
+}
+
+.card-info p {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:5px;
+}
+
+/* BRAND FEATURE */
+
+.feature {
+  background:var(--black);
+  color:white;
+  padding:105px 7%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.feature-image {
+  height:480px;
+  background:#252522;
+  overflow:hidden;
+}
+
+.feature-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 20px 20px #0005);
+  transition:.7s;
+}
+
+.feature-image:hover img {
+  transform:scale(1.08) rotate(4deg);
+}
+
+.feature-copy .eyebrow {
+  color:var(--pink);
+}
+
+.feature-copy h2 {
+  font:clamp(65px,8vw,110px)/.86 Anton;
+}
+
+.feature-copy h2 span {
+  color:var(--pink);
+}
+
+.feature-copy p {
+  max-width:370px;
+  color:#aaa;
   font-size:12px;
   line-height:2;
   margin:25px 0;
 }
 
-.cap-stage {
-  margin-top:30px;
-  height:230px;
-  max-width:470px;
-  background:#e9e3d9;
-  display:grid;
-  place-items:center;
-  position:relative;
-  overflow:hidden;
-}
-
-.cap-stage::before {
-  content:"AJK";
-  position:absolute;
-  font:150px Anton;
-  color:rgba(255,255,255,.4);
-}
-
-.cap-stage img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  padding:10px;
-  position:relative;
-  z-index:1;
-  mix-blend-mode:multiply;
-  filter:drop-shadow(0 15px 15px #0002);
-  animation:float 4s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%,100% {transform:translateY(0) rotate(-3deg)}
-  50% {transform:translateY(-12px) rotate(3deg)}
-}
-
-@keyframes slideLeft {
-  from {opacity:0;transform:translateX(-35px)}
-  to {opacity:1;transform:translateX(0)}
-}
-
-/* ACCOUNT CARD */
-
-.account {
-  background:#fffaf3;
-  border:1px solid #ded6ca;
-  padding:38px;
-  box-shadow:15px 15px 0 rgba(23,23,20,.06);
-  animation:slideRight .9s ease both;
-}
-
-@keyframes slideRight {
-  from {opacity:0;transform:translateX(35px)}
-  to {opacity:1;transform:translateX(0)}
-}
-
-.account-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:25px;
-}
-
-.account-top span {
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:3px;
-}
-
-.account-top b {
-  color:#e995af;
-  font:25px Anton;
-}
-
-.account h2 {
-  font:clamp(45px,6vw,65px)/.9 Anton;
-  margin-bottom:12px;
-}
-
-.account h2 span {color:#e995af}
-
-.subtitle {
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:28px;
-  line-height:1.8;
-}
-
-.tabs {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  border-bottom:1px solid #ded6ca;
-  margin-bottom:25px;
-}
-
-.tab {
-  border:0;
-  background:none;
-  padding:13px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-  color:#999;
-  border-bottom:3px solid transparent;
-}
-
-.tab.active {
-  color:var(--ink);
-  border-color:var(--pink);
-}
-
-.field {margin-bottom:17px}
-
-.field label {
-  display:block;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:2px;
-  margin-bottom:9px;
-}
-
-.field input {
-  width:100%;
-  padding:15px;
-  border:1px solid #ded6ca;
-  background:#f8f5ef;
-  outline:none;
-  font-size:12px;
-  transition:.3s;
-}
-
-.field input:focus {
-  border-color:#e995af;
-  box-shadow:0 0 0 3px #f0a5ba22;
-}
-
-.primary-btn {
-  width:100%;
-  border:0;
-  background:var(--ink);
-  color:white;
-  padding:17px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:3px;
-  transition:.3s;
-}
-
-.primary-btn:hover {
+.feature-copy .action {
   background:var(--pink);
-  color:var(--ink);
-  transform:translateY(-2px);
+  color:var(--black);
 }
 
-.primary-btn:disabled {
-  opacity:.6;
-  cursor:wait;
-}
-
-.divider {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:#aaa;
-  font-size:9px;
-  margin:23px 0;
-}
-
-.divider::before,.divider::after {
-  content:"";
-  height:1px;
-  background:#ded6ca;
-  flex:1;
-}
-
-.google-btn {
-  width:100%;
+.feature-copy .action:hover {
   background:white;
-  border:1px solid #ded6ca;
-  padding:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  font-size:11px;
-  font-weight:700;
-  transition:.3s;
 }
 
-.google-btn:hover {
-  border-color:var(--pink);
-  transform:translateY(-2px);
-}
+/* STATEMENT */
 
-.google-btn img {width:18px;height:18px}
-
-.message {
-  display:none;
-  padding:12px;
-  margin-top:15px;
-  font-size:11px;
-  line-height:1.6;
-}
-
-.message.show {display:block}
-.message.error {background:#fbe5e5;color:#a22}
-.message.success {background:#e5f4e9;color:#25653a}
-
-.terms {
+.statement {
+  padding:110px 7%;
   text-align:center;
-  font-size:9px;
+}
+
+.statement h2 {
+  font:clamp(75px,13vw,165px)/.83 Anton;
+}
+
+.statement h2 span {
+  color:var(--pink);
+}
+
+.statement p {
+  margin-top:28px;
   color:var(--muted);
-  line-height:1.8;
-  margin-top:22px;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+/* SIGN UP CTA */
+
+.join {
+  padding:105px 7%;
+  background:var(--pink);
+  text-align:center;
+}
+
+.join small {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:4px;
+}
+
+.join h2 {
+  font:clamp(75px,12vw,150px)/.83 Anton;
+  margin:25px 0;
+}
+
+.join p {
+  color:#624b54;
+  font-size:12px;
+  line-height:2;
+  margin-bottom:28px;
 }
 
 /* FOOTER */
 
 footer {
-  padding:20px 7%;
-  background:var(--ink);
+  background:var(--black);
   color:white;
+  padding:45px 7% 25px;
+}
+
+.footer-top {
   display:flex;
   justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-logo {
+  font:55px Anton;
+}
+
+.footer-logo span {
+  color:var(--pink);
+}
+
+.footer-links {
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.footer-links a {
   font-size:9px;
   letter-spacing:2px;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-  main {
-    grid-template-columns:1fr;
-    max-width:600px;
-    margin:auto;
-  }
-
-  .visual h1 {font-size:100px}
+.footer-bottom {
+  display:flex;
+  justify-content:space-between;
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid #393936;
+  color:#888;
+  font-size:9px;
+  letter-spacing:2px;
 }
 
-@media(max-width:500px) {
-  header {height:65px}
-  main {padding:35px 5%;gap:35px}
-  .visual h1 {font-size:23vw}
-  .cap-stage {height:190px}
-  .account {padding:25px 20px}
-  footer {gap:10px;flex-direction:column}
+/* REVEAL */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .hero-content {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .hero-text h1 {font-size:18vw}
+  .product {height:480px}
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .feature {grid-template-columns:1fr}
+}
+
+@media(max-width:600px) {
+  header {height:68px}
+  .menu {display:block}
+
+  nav {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    padding:28px 7%;
+    background:var(--cream);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:25px;
+  }
+
+  nav.open {display:flex}
+
+  .hero {padding-top:28px}
+  .hero-text h1 {font-size:24vw}
+  .product {height:350px}
+  .section-head {display:block}
+  .section-head p {margin-top:20px}
+  .grid {gap:12px}
+  .card-photo {height:220px}
+  .card-info h3 {font-size:17px}
+  .feature {padding:70px 7%;gap:35px}
+  .feature-image {height:330px}
+  .footer-bottom {flex-direction:column;gap:12px}
 }
 
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation:none!important;
     transition:none!important;
+    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -388,118 +737,359 @@ footer {
 
 <body>
 
+<!-- INTRO -->
+
 <div class="intro">
   <h1>AJKHEN<span>.</span></h1>
+  <div class="intro-line"></div>
 </div>
 
+<!-- HEADER -->
+
 <header>
-  <a href="#" class="logo">AJKHEN<span>.</span></a>
-  <span class="nav-label">HEADWEAR CULTURE / 2026</span>
+  <a href="#home" class="logo">AJKHEN<span>.</span></a>
+
+  <button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
+
+  <nav id="nav">
+    <a href="#home">HOME</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#feature">OUR IDENTITY</a>
+    <a href="signup.html" class="nav-cta">SIGN UP ↗</a>
+  </nav>
 </header>
 
-<main>
+<!-- HERO -->
 
-  <section class="visual">
-    <div class="eyebrow">WELCOME TO AJKHEN</div>
+<section class="hero" id="home">
 
-    <h1>
-      WEAR<br>
-      YOUR<br>
-      <span>IDENTITY.</span>
-    </h1>
+  <div class="hero-meta">
+    <span>AJKHEN HEADWEAR COMPANY</span>
+    <span>COLLECTION 001 / 2026</span>
+  </div>
+
+  <div class="hero-content">
+
+    <div class="hero-text">
+      <div class="eyebrow">THE EVERYDAY STATEMENT</div>
+
+      <h1>
+        TOP<br>
+        YOUR<br>
+        <span>GAME.</span>
+      </h1>
+
+      <p>
+        An everyday essential, reimagined.
+        Discover AJKHEN baseball caps, where
+        effortless style meets bold identity.
+      </p>
+
+      <a href="#collection" class="action">
+        EXPLORE THE CAPS <span>↗</span>
+      </a>
+    </div>
+
+    <div class="product-wrap">
+
+      <div class="product">
+        <span class="product-index">AJK / 001</span>
+
+        <img
+          id="mainCap"
+          src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=1200&q=90"
+          alt="AJKHEN baseball cap">
+
+        <span class="product-side">AJKHEN ORIGINAL HEADWEAR</span>
+
+        <div class="product-bottom">
+          <span>THE ORIGINAL CAP</span>
+          <span>001 — AJKHEN</span>
+        </div>
+      </div>
+
+      <div class="color-bar">
+        <div class="color-label">
+          CHOOSE YOUR COLOR
+          <span id="colorName">01 / CLASSIC BLACK</span>
+        </div>
+
+        <div class="swatches">
+
+          <button class="swatch active"
+            style="background:#171717"
+            data-name="01 / CLASSIC BLACK"
+            data-filter="grayscale(1) brightness(.48)"
+            aria-label="Classic black"></button>
+
+          <button class="swatch"
+            style="background:#edb4c4"
+            data-name="02 / SOFT PINK"
+            data-filter="sepia(.35) saturate(1.8) hue-rotate(285deg)"
+            aria-label="Soft pink"></button>
+
+          <button class="swatch"
+            style="background:#e9dfc9"
+            data-name="03 / CREAM"
+            data-filter="sepia(.45) saturate(.65) brightness(1.12)"
+            aria-label="Cream"></button>
+
+          <button class="swatch"
+            style="background:#72503d"
+            data-name="04 / CHOCOLATE"
+            data-filter="sepia(.7) saturate(1.2) brightness(.7)"
+            aria-label="Chocolate"></button>
+
+          <button class="swatch"
+            style="background:#a5a5a0"
+            data-name="05 / GREY"
+            data-filter="grayscale(1) brightness(.85)"
+            aria-label="Grey"></button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>AJKHEN <b>✳</b> HEADWEAR CULTURE <b>✳</b> WEAR YOUR IDENTITY <b>✳</b></span>
+    <span>AJKHEN <b>✳</b> HEADWEAR CULTURE <b>✳</b> WEAR YOUR IDENTITY <b>✳</b></span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+
+<section class="collection" id="collection">
+
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">THE AJKHEN ARCHIVE / 001</div>
+      <h2>FIND YOUR<br>COLOR.</h2>
+    </div>
+
+    <p>ONE SHAPE. FIVE EXPRESSIONS.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card reveal">
+      <div class="card-photo">
+        <span class="card-tag">BESTSELLER</span>
+        <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=85" alt="Black baseball cap">
+      </div>
+      <div class="card-info">
+        <div>
+          <h3>THE BLACKOUT</h3>
+          <p>CLASSIC BLACK</p>
+        </div>
+        <span>01</span>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-photo">
+        <span class="card-tag">SPECIAL COLOR</span>
+        <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=800&q=85" alt="Pink baseball cap">
+      </div>
+      <div class="card-info">
+        <div>
+          <h3>THE BLUSH</h3>
+          <p>SOFT PINK</p>
+        </div>
+        <span>02</span>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-photo">
+        <span class="card-tag">EVERYDAY</span>
+        <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=800&q=85" alt="Cream baseball cap">
+      </div>
+      <div class="card-info">
+        <div>
+          <h3>THE NEUTRAL</h3>
+          <p>CREAM</p>
+        </div>
+        <span>03</span>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-photo">
+        <span class="card-tag">NEW EDITION</span>
+        <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=85" alt="Chocolate baseball cap">
+      </div>
+      <div class="card-info">
+        <div>
+          <h3>THE EARTH</h3>
+          <p>CHOCOLATE</p>
+        </div>
+        <span>04</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- IDENTITY -->
+
+<section class="feature" id="feature">
+
+  <div class="feature-image reveal">
+    <img
+      src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=1200&q=90"
+      alt="AJKHEN cap">
+  </div>
+
+  <div class="feature-copy reveal">
+
+    <div class="eyebrow">MORE THAN AN ACCESSORY</div>
+
+    <h2>
+      MADE TO<br>
+      BE <span>NOTICED.</span>
+    </h2>
 
     <p>
-      More than just a cap. A statement of individuality.
-      Join the AJKHEN community and discover your style.
+      Simple silhouette. Distinctive character.
+      AJKHEN puts the spotlight on the details
+      that make an everyday cap stand out.
     </p>
 
-    <div class="cap-stage">
-      <img
-        src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=1000&q=85"
-        alt="Baseball cap">
-    </div>
-  </section>
+    <a href="#collection" class="action">
+      DISCOVER THE COLLECTION ↗
+    </a>
 
-  <section class="account">
+  </div>
 
-    <div class="account-top">
-      <span>MEMBER ACCESS</span>
-      <b>AJK.</b>
-    </div>
+</section>
 
-    <h2>JOIN THE<br><span>CULTURE.</span></h2>
+<!-- STATEMENT -->
 
-    <p class="subtitle" id="subtitle">
-      Create your account and become part of AJKHEN.
-    </p>
+<section class="statement reveal">
+  <h2>OWN YOUR<br><span>LOOK.</span></h2>
+  <p>THE CAP IS YOUR CANVAS. MAKE IT YOURS.</p>
+</section>
 
-    <div class="tabs">
-      <button class="tab active" id="signupTab">SIGN UP</button>
-      <button class="tab" id="loginTab">LOG IN</button>
-    </div>
+<!-- JOIN -->
 
-    <form id="authForm">
+<section class="join reveal">
 
-      <div class="field" id="nameField">
-        <label>FULL NAME</label>
-        <input
-          type="text"
-          id="fullName"
-          placeholder="Enter your name"
-          autocomplete="name">
-      </div>
+  <small>WELCOME TO AJKHEN</small>
 
-      <div class="field">
-        <label>EMAIL ADDRESS</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="you@example.com"
-          autocomplete="email"
-          required>
-      </div>
+  <h2>
+    WEAR<br>
+    YOUR<br>
+    IDENTITY.
+  </h2>
 
-      <div class="field">
-        <label>PASSWORD</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="At least 6 characters"
-          minlength="6"
-          autocomplete="new-password"
-          required>
-      </div>
+  <p>
+    Get connected with the AJKHEN community.<br>
+    Discover new drops and upcoming collections.
+  </p>
 
-      <button type="submit" class="primary-btn" id="submitBtn">
-        CREATE ACCOUNT ↗
-      </button>
+  <a href="signup.html" class="action">
+    JOIN AJKHEN ↗
+  </a>
 
-    </form>
+</section>
 
-    <div class="divider">OR CONTINUE WITH</div>
-
-    <button class="google-btn" id="googleBtn" type="button">
-      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
-      CONTINUE WITH GOOGLE
-    </button>
-
-    <div class="message" id="message" role="status" aria-live="polite"></div>
-
-    <p class="terms">
-      BY CONTINUING, YOU AGREE TO AJKHEN'S<br>
-      TERMS OF SERVICE AND PRIVACY POLICY.
-    </p>
-
-  </section>
-
-</main>
+<!-- FOOTER -->
 
 <footer>
-  <span>© 2026 AJKHEN</span>
-  <span>HEADWEAR CULTURE.</span>
+
+  <div class="footer-top">
+
+    <div class="footer-logo">AJKHEN<span>.</span></div>
+
+    <div class="footer-links">
+      <a href="#home">HOME</a>
+      <a href="#collection">COLLECTION</a>
+      <a href="#feature">ABOUT</a>
+      <a href="signup.html">SIGN UP</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 AJKHEN. ALL RIGHTS RESERVED.</span>
+    <span>HEADWEAR CULTURE.</span>
+  </div>
+
 </footer>
 
-<script type="module" src="script.js"></script>
+<!-- INTERACTIONS -->
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
+
+menu.addEventListener("click", () => {
+  nav.classList.toggle("open");
+  menu.textContent = nav.classList.contains("open") ? "✕" : "☰";
+});
+
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menu.textContent = "☰";
+  });
+});
+
+// COLOR SELECTOR
+
+const mainCap = document.getElementById("mainCap");
+const colorName = document.getElementById("colorName");
+
+document.querySelectorAll(".swatch").forEach(swatch => {
+  swatch.addEventListener("click", () => {
+
+    document.querySelectorAll(".swatch").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    swatch.classList.add("active");
+
+    colorName.textContent = swatch.dataset.name;
+    mainCap.style.filter = swatch.dataset.filter;
+
+    mainCap.animate([
+      {transform:"scale(.9)",opacity:.6},
+      {transform:"scale(1)",opacity:1}
+    ], {
+      duration:350,
+      easing:"ease-out"
+    });
+
+  });
+});
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold:.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
 
 </body>
 </html>
